@@ -2,3 +2,4 @@
   Cache-Control: no-cache
 /*
   X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
