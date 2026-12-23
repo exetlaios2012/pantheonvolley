@@ -1,0 +1,115 @@
+{
+ "fetched": "23/12/2026",
+ "checked": "23/12/2026",
+ "season_start": 2026,
+ "pen": {
+  "k16": {
+   "pan": -1
+  }
+ },
+ "ko": {
+  "k16": {
+   "el": "Ημιτελικοί 30/1 · Τελικοί 31/1/2027",
+   "en": "Semi-finals 30 Jan · Finals 31 Jan 2027"
+  },
+  "k18": {
+   "el": "Ημιτελικοί 3/4 · Τελικοί 4/4/2027",
+   "en": "Semi-finals 3 Apr · Finals 4 Apr 2027"
+  },
+  "k20": {
+   "el": "Η τελική φάση ολοκληρώθηκε 19–20/12 (πρωταθλήτρια: Νίκη Αιγινίου)",
+   "en": "Final phase played 19–20 Dec (champions: Niki Aiginio)"
+  }
+ },
+ "cats": {
+  "k16": {
+   "G": {
+    "A": "pie aio baf pan arx mel nik",
+    "B": "pos ika ari zaf ale aia fo",
+    "C": "mal axi mil aias atl gou pos1",
+    "D": "pant peg kas gre koz leo hef"
+   },
+   "M": "1004 1800 pan mel 3-0|1004 1600 arx baf 1-3|1004 1800 nik pie 0-3|1011 1000 aio pan 3-2|1011 1600 mel arx 2-3|1011 1600 baf nik 3-0|1018 1200 arx aio 0-3|1018 1600 nik mel 3-1|1018 1400 pie baf 3-0|1025 1200 aio nik 3-2|1025 1600 pan arx 3-0|1025 1200 mel pie 0-3|1101 1600 pie aio 3-0|1101 1600 nik pan 0-3|1101 1200 baf mel 1-3|1108 1400 aio baf 3-1|1108 1800 pan pie 1-3|1108 1200 arx nik 3-0|1115 1100 mel aio 0-3|1115 1600 baf pan 3-0|1115 1200 pie arx 3-0|1122 1200 mel pan 0-3|1122 1200 baf arx 3-0|1122 1400 pie nik 3-0|1129 1600 pan aio 0-3|1129 1000 arx mel 3-1|1129 1200 nik baf 0-3|1206 1200 aio arx 3-0|1206 1200 mel nik 3-1|1206 1100 baf pie 0-3|1213 1100 nik aio 0-3|1213 1000 arx pan 0-3|1213 1200 pie mel 3-0|0110 1400 aio pie -|0110 1200 pan nik -|0110 1400 mel baf -|0117 1000 baf aio -|0117 1200 pie pan -|0117 1400 nik arx -|0124 1400 aio mel -|0124 1600 pan baf -|0124 1200 arx pie -\n|1004 1800 zaf ale 3-1|1004 1600 ari pos 2-3|1004 1200 aia ika 3-1|1011 1200 aia fo 3-0|1011 1600 ale ari 3-0|1011 1200 ika pos 0-3|1018 1800 zaf aia 3-0|1018 1200 pos ale 3-0|1018 1200 fo ika 0-3|1025 1600 aia ari 0-3|1025 1400 fo zaf 0-3|1025 1200 ika ale 3-1|1101 1400 pos aia 3-0|1101 1400 ari fo 3-0|1101 1600 zaf ika 1-3|1108 1600 aia ale 0-3|1108 1200 fo pos 0-3|1108 1400 zaf ari 2-3|1115 1600 ale fo 3-0|1115 1200 pos zaf 3-0|1115 1600 ari ika 3-1|1122 1600 ale zaf 3-2|1122 1600 pos ari 3-1|1122 1400 ika aia 3-0|1129 1400 fo aia 0-3|1129 1600 ari ale 3-2|1129 1200 pos ika 0-3|1206 1200 aia zaf 0-3|1206 1600 ale pos 1-3|1206 1200 ika fo 3-0|1213 1600 ari aia 3-0|1213 1200 zaf fo 3-0|1213 1200 ale ika 2-3|0110 1600 aia pos -|0110 1200 fo ari -|0110 1000 ika zaf -|0117 1600 ale aia -|0117 1400 pos fo -|0117 1200 ari zaf -|0124 1200 fo ale -|0124 1000 zaf pos -|0124 1000 ika ari -\n|1004 1400 atl mil 0-3|1004 1700 mal aias 3-0|1004 1100 axi pos1 3-0|1011 1400 axi atl 3-0|1011 1200 mil mal 0-3|1011 1600 aias gou 3-0|1018 1400 mal axi 3-2|1018 1500 gou mil 0-3|1018 1600 atl pos1 3-0|1025 1200 axi gou 3-0|1025 1400 atl mal 0-3|1025 1600 pos1 aias 0-3|1101 1200 gou atl 1-3|1101 1400 aias mil 2-3|1101 1800 mal pos1 3-0|1108 1600 axi aias 3-0|1108 1200 mal gou 3-0|1108 1600 pos1 mil 0-3|1115 1400 mil axi 3-2|1115 1400 aias atl 3-0|1115 1700 gou pos1 3-2|1122 1700 mil atl 3-0|1122 1400 aias mal 2-3|1122 1400 pos1 axi 0-3|1129 1200 atl axi 0-3|1129 1800 mal mil 3-2|1129 1500 gou aias 0-3|1206 1100 axi mal 1-3|1206 1200 mil gou 3-0|1206 1200 pos1 atl 2-3|1213 1600 gou axi 0-3|1213 1200 mal atl 3-0|1213 1400 aias pos1 3-1|0110 1100 atl gou -|0110 1400 mil aias -|0110 1200 pos1 mal -|0117 1400 aias axi -|0117 1400 gou mal -|0117 1100 mil pos1 -|0124 1200 axi mil -|0124 1400 atl aias -|0124 1400 pos1 gou -\n|1004 1600 peg gre 3-0|1004 1800 pant koz 3-0|1004 1100 hef leo 3-0|1011 1400 gre pant 0-3|1011 1200 koz hef 2-3|1011 1600 kas leo 3-0|1018 1200 hef gre 1-3|1018 1700 leo koz 1-3|1018 1400 peg kas 2-3|1025 1200 peg pant 0-3|1025 1400 gre leo 3-0|1025 1400 kas koz 3-1|1101 1200 hef peg 0-3|1101 1600 koz gre 0-3|1101 1400 pant kas 3-0|1108 1800 peg leo 3-0|1108 1600 pant hef 3-0|1108 1400 kas gre 2-3|1115 1400 koz peg 0-3|1115 1600 leo pant 0-3|1115 1600 kas hef 3-0|1122 1600 gre peg 1-3|1122 1400 koz pant 0-3|1122 1200 leo hef 3-1|1129 1400 pant gre 3-0|1129 1200 hef koz 1-3|1129 1200 leo kas 2-3|1206 1200 gre hef 3-1|1206 1000 koz leo 3-0|1206 1200 kas peg 0-3|1213 1000 pant peg 3-0|1213 1600 leo gre 3-0|1213 1200 koz kas 1-3|0110 1400 peg hef -|0110 1800 gre koz -|0110 1200 kas pant -|0117 1600 leo peg -|0117 1200 hef pant -|0117 1200 gre kas -|0124 1400 peg koz -|0124 1200 pant leo -|0124 1200 hef kas -"
+  },
+  "k18": {
+   "G": {
+    "A": "kas ody baf mil aias ale",
+    "B": "hef peg pie leo atl pos",
+    "C": "arg koz aio ika pos1 aia",
+    "D": "gre pant pan mal axi ari"
+   },
+   "M": "0109 1200 ale aias -|0109 1700 kas ody -|0109 1700 baf mil -|0116 1600 baf ale -|0116 1400 aias kas -|0116 1400 mil ody -|0123 1400 kas baf -|0123 1400 ody aias -|0123 1600 ale mil -|0206 1400 baf ody -|0206 1400 ale kas -|0206 1700 mil aias -|0213 1200 aias baf -|0213 1400 ody ale -|0213 1200 kas mil -|0220 1200 aias ale -|0220 1200 ody kas -|0220 1600 mil baf -|0227 1500 kas aias -|0227 1600 ale baf -|0227 1400 ody mil -|0306 1400 baf kas -|0306 1200 aias ody -|0306 1700 mil ale -|0320 1400 ody baf -|0320 1600 kas ale -|0320 1200 aias mil -|0327 1500 baf aias -|0327 1600 ale ody -|0327 1600 mil kas -\n|0109 1400 hef leo -|0109 1200 pos pie -|0109 1400 peg atl -|0116 1200 peg hef -|0116 1700 leo pos -|0116 1200 atl pie -|0123 1600 pos peg -|0123 1400 pie leo -|0123 1400 hef atl -|0206 1200 peg pie -|0206 1200 hef pos -|0206 1600 atl leo -|0213 1600 leo peg -|0213 1400 pie hef -|0213 1200 pos atl -|0220 1200 leo hef -|0220 1100 pie pos -|0220 1400 atl peg -|0227 1400 hef peg -|0227 1600 pos leo -|0227 1200 pie atl -|0306 1200 peg pos -|0306 1200 leo pie -|0306 1400 atl hef -|0320 1400 pie peg -|0320 1600 pos hef -|0320 1600 leo atl -|0327 1200 peg leo -|0327 1200 hef pie -|0327 1200 atl pos -\n|0109 1200 aio aia -|0109 1400 arg ika -|0109 1600 koz pos1 -|0116 1400 koz aio -|0116 1400 aia arg -|0116 1200 pos1 ika -|0123 1700 arg koz -|0123 1200 ika aia -|0123 1200 aio pos1 -|0206 1400 koz ika -|0206 1200 aio arg -|0206 1600 pos1 aia -|0213 1400 aia koz -|0213 1400 ika aio -|0213 1600 arg pos1 -|0220 1200 aia aio -|0220 1400 ika arg -|0220 1600 pos1 koz -|0227 1400 aio koz -|0227 1300 arg aia -|0227 1200 ika pos1 -|0306 1400 koz arg -|0306 1200 aia ika -|0306 1800 pos1 aio -|0320 1400 arg aio -|0320 1200 aia pos1 -|0320 1400 ika koz -|0327 1400 koz aia -|0327 1200 aio ika -|0327 1600 pos1 arg -\n|0109 1500 pan pant -|0109 1600 mal ari -|0109 1200 gre axi -|0116 1400 gre pan -|0116 1600 pant mal -|0116 1700 axi ari -|0123 1200 mal gre -|0123 1400 ari pant -|0123 1700 pan axi -|0206 1400 gre ari -|0206 1600 pan mal -|0206 1300 axi pant -|0213 1200 pant gre -|0213 1600 ari pan -|0213 1600 mal axi -|0220 1400 pant pan -|0220 1600 ari mal -|0220 1200 axi gre -|0227 1400 pan gre -|0227 1600 mal pant -|0227 1400 ari axi -|0306 1200 gre mal -|0306 1600 pant ari -|0306 1400 axi pan -|0320 1200 ari gre -|0320 1600 mal pan -|0320 1600 pant axi -|0327 1400 gre pant -|0327 1800 pan ari -|0327 1600 axi mal -"
+  },
+  "k20": {
+   "G": {
+    "A": "pie aio pan axi baf",
+    "B": "nik zaf pos mal peg"
+   },
+   "M": "1010 1600 baf axi 1-3|1010 1400 aio pan 3-2|1017 1400 aio baf 3-1|1017 1200 pan pie 0-3|1024 1600 baf pan 0-3|1024 1200 pie axi 3-0|1031 1400 pan axi 3-0|1031 1200 aio pie 1-3|1107 1600 axi aio 3-0|1107 1200 pie baf 3-0|1114 1200 axi baf 3-1|1114 1600 pan aio 0-3|1121 1600 baf aio 0-3|1121 1200 pie pan 3-1|1128 1600 pan baf 3-2|1128 1200 axi pie 0-3|1205 1600 axi pan 1-3|1205 1200 pie aio 3-1|1212 1200 aio axi 3-0|1212 1400 baf pie 0-3\n|1010 1600 pos mal 2-3|1010 1400 zaf peg 3-2|1017 1200 nik pos 3-0|1017 1600 mal zaf 0-3|1024 1400 zaf nik 1-3|1024 1600 peg mal 3-2|1031 1600 nik peg 3-1|1031 1600 pos zaf 3-2|1107 1400 mal nik 0-3|1107 1600 peg pos 2-3|1114 1600 mal pos 2-3|1114 1600 peg zaf 2-3|1121 1400 pos nik 2-3|1121 1600 zaf mal 3-0|1128 1200 nik zaf 3-1|1128 1600 mal peg 3-0|1205 1400 peg nik 0-3|1205 1600 zaf pos 3-2|1212 1600 nik mal 3-2|1212 1400 pos peg 2-3\n|1219 1500 nik aio 3-0|1219 1700 pie zaf 0-3|1220 1530 aio pie 0-3|1220 1730 nik zaf 3-2"
+  }
+ },
+ "names": {
+  "pan": "Πάνθεον Λιτοχώρου",
+  "pie": "Πιερικός Κατερίνης",
+  "aio": "Αίολος Κατερίνης",
+  "arx": "Αρχέλαος Κατερίνης",
+  "baf": "Βαφύρας Δίου",
+  "mel": "Μελική",
+  "nik": "Νίκη Αιγινίου",
+  "pos": "Ποσειδών Βέροιας",
+  "ika": "Ίκαρος Έδεσσας",
+  "ari": "Αριστοτέλης Σκύδρας",
+  "zaf": "Ζαφειράκης Νάουσας",
+  "ale": "Αλεξάνδρεια",
+  "aia": "Αίαντας Κρυάς Βρύσης",
+  "fo": "Αριδαία",
+  "mal": "Μέγας Αλέξανδρος Γιαννιτσών",
+  "axi": "Αλέξανδρος Αξιούπολης",
+  "mil": "Μίλωνας Γιαννιτσών",
+  "aias": "Αίας Κιλκίς",
+  "atl": "Άτλας Κιλκίς",
+  "gou": "Γουμένισσα",
+  "pos1": "Ποσειδώνας Βέροιας 1",
+  "pant": "Πάνθηρες Κοζάνης",
+  "peg": "Πήγασος Κοζάνης",
+  "kas": "Καστοριά",
+  "gre": "Γρεβενά",
+  "koz": "Γ.Σ. Κοζάνης",
+  "leo": "Λέοντες Πτολεμαΐδας",
+  "hef": "Ήφαιστος Φλώρινας",
+  "ody": "Οδυσσέας Κοζάνης",
+  "arg": "Άργος Ορεστικό"
+ },
+ "town": {
+  "pan": "Λιτοχώρου",
+  "pie": "Κατερίνης",
+  "aio": "Κατερίνης",
+  "arx": "Κατερίνης",
+  "baf": "Αγ. Σπυρίδωνα",
+  "mel": "Μελικής",
+  "nik": "Αιγινίου",
+  "pos": "Βέροιας",
+  "ika": "Έδεσσας",
+  "ari": "Σκύδρας",
+  "zaf": "Νάουσας",
+  "ale": "Αλεξάνδρειας",
+  "aia": "Κρυάς Βρύσης",
+  "fo": "Έδεσσας",
+  "mal": "Γιαννιτσών",
+  "axi": "Αξιούπολης",
+  "mil": "Γιαννιτσών",
+  "aias": "Κιλκίς",
+  "atl": "Κιλκίς",
+  "gou": "Γουμένισσας",
+  "pos1": "Βέροιας",
+  "pant": "Κοζάνης",
+  "peg": "Κοζάνης",
+  "kas": "Καστοριάς",
+  "gre": "Γρεβενών",
+  "koz": "Κοζάνης",
+  "leo": "Πτολεμαΐδας",
+  "hef": "Φλώρινας",
+  "ody": "Κοζάνης",
+  "arg": "Άργους Ορεστικού"
+ }
+}
