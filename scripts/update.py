@@ -16,7 +16,7 @@ MONTHS = {"ΙΑΝΟΥΑΡΙΟΥ": 1, "ΦΕΒΡΟΥΑΡΙΟΥ": 2, "ΜΑΡΤΙΟ�
           "ΙΟΥΛΙΟΥ": 7, "ΑΥΓΟΥΣΤΟΥ": 8, "ΣΕΠΤΕΜΒΡΙΟΥ": 9, "ΟΚΤΩΒΡΙΟΥ": 10, "ΝΟΕΜΒΡΙΟΥ": 11, "ΔΕΚΕΜΒΡΙΟΥ": 12}
 DAYS = r"(?:ΔΕΥΤΕΡΑ|ΤΡΙΤΗ|ΤΕΤΑΡΤΗ|ΠΕΜΠΤΗ|ΠΑΡΑΣΚΕΥΗ|ΣΑΒΒΑΤΟ|ΚΥΡΙΑΚΗ)"
 GROUP_LETTERS = ["Α", "Β", "Γ", "Δ", "Ε", "ΣΤ", "Ζ", "Η"]
-STOP = {"ΑΣ", "ΓΑΣ", "ΜΑΣ", "ΣΦΚ", "ΑΟ", "ΓΣ", "ΑΣΠ", "ΑΟΠ", "ΣΩΜΑΤΕΙΟ", "ΠΕΤΟΣΦΑΙΡΙΣΗΣ", "ΒΟΛΕΙ", "ΟΜΙΛΟΣ", "ΑΘΛΗΤΙΚΟΣ", "ΣΥΛΛΟΓΟΣ"}
+STOP = {"ΑΣ", "ΓΑΣ", "ΜΑΣ", "ΣΦΚ", "ΑΟ", "ΓΣ", "ΑΣΠ", "ΑΟΠ", "ΑΠΣ", "ΑΠ", "ΑΟΚ", "ΦΟ", "ΑΚΑΔ", "ΑΚΑΔΗΜΙΑ", "ΣΩΜΑΤΕΙΟ", "ΠΕΤΟΣΦΑΙΡΙΣΗΣ", "ΒΟΛΕΙ", "ΟΜΙΛΟΣ", "ΑΘΛΗΤΙΚΟΣ", "ΣΥΛΛΟΓΟΣ"}
 
 
 def log(*a, **k):
@@ -75,7 +75,7 @@ def norm(s):
     s = "".join(c for c in s if unicodedata.category(c) != "Mn").replace("Σ", "Σ")
     s = re.sub(r"[^A-ZΑ-Ω0-9 ]", " ", s)
     # κόβουμε τις καταλήξεις (Μελική/ΜΕΛΙΚΗΣ, Βαφύρας/ΒΑΦΥΡΑΣ) κρατώντας τα 5 πρώτα γράμματα
-    return [t[:5] for t in s.split() if t not in STOP]
+    return [t[:5] for t in s.split() if t not in STOP and (len(t) > 1 or t.isdigit())]
 
 
 def title(s):
@@ -87,16 +87,23 @@ def title(s):
 class Teams:
     def __init__(self, path):
         self.t = json.load(open(path, encoding="utf8"))
-        self.keys = {c: set(norm(v["name"])) for c, v in self.t.items()}
+        self.keys = {c: norm(v["name"]) for c, v in self.t.items()}
         self.new = []
 
+    @staticmethod
+    def sim(a, b):
+        def eq(x, y):
+            return x == y or (min(len(x), len(y)) >= 2 and (x.startswith(y) or y.startswith(x)))
+        inter = sum(1 for x in a if any(eq(x, y) for y in b))
+        return inter / (len(a) + len(b) - inter) if (a or b) else 0.0
+
     def code(self, full):
-        toks = set(norm(full))
+        toks = norm(full)
         if not toks:
             raise ValueError("empty team name: %r" % full)
         best, score = None, 0.0
         for c, ks in self.keys.items():
-            j = len(toks & ks) / len(toks | ks)
+            j = self.sim(toks, ks)
             if j > score:
                 best, score = c, j
         if best and score >= 0.6:
@@ -122,7 +129,7 @@ def parse(lines, teams):
     groups, cur, date = {}, "?", None
     drx = re.compile(r"(?:%s)?\s*(\d{1,2})\s+(%s)\s+(\d{4})" % (DAYS, "|".join(MONTHS)))
     grx = re.compile(r"^(\S+?)['΄’ʹ]?\s+ΟΜΙΛΟΣ$")
-    mrx = re.compile(r"(\d{1,2}):(\d{2})\s+(.+?)\s+-\s+(.+?)(?:\s+(\d{1,2})\s*-\s*(\d{1,2}))?$")
+    mrx = re.compile(r"(\d{1,2}):(\d{2})\s+(.+?)\s+-\s+(.+?)(?:\s+(\d{1,2})\s*-\s*(\d{1,2})\s*[Α-ΩA-Z]{0,2})?$")
     for l in lines:
         u = l.upper().lstrip("-• ").strip()
         g = grx.match(u)
@@ -153,23 +160,55 @@ def build_cat(cid, sub, teams):
     src = fetch(BASE + str(sub))
     lines = lines_of(src)
     groups = parse(lines, teams)
-    # ομάδες ανά όμιλο: από τους αγώνες των ονομασμένων ομίλων
-    G, M, owner = {}, [], {}
-    named = {k: v for k, v in groups.items() if k != "?"}
-    for k in sorted(named):
-        seen = []
-        for _, _, h, a, _ in named[k]:
-            for t in (h, a):
-                # κάθε ομάδα ανήκει στον πρώτο όμιλο όπου εμφανίζεται (προστασία από αγώνες τελικής φάσης)
-                if t not in seen and owner.setdefault(t, k) == k:
-                    seen.append(t)
-        G[k] = " ".join(seen)
-        M.append("|".join(" ".join(x) for x in named[k]))
-    extra = groups.get("?", [])
-    if extra:
-        M.append("|".join(" ".join(x) for x in extra))
-    total = sum(len(v) for v in groups.values())
-    return {"G": G, "M": "\n|".join(M)}, total, src
+    allm = [m for k in groups for m in groups[k]]  # με τη σειρά που εμφανίζονται στη σελίδα
+    # Στον όμιλο παίζουν όλες οι ομάδες μεταξύ τους δύο φορές. Άρα ζευγάρια που παίζουν ≥2 φορές = ίδιος όμιλος.
+    cnt = {}
+    for _, _, h, a, _ in allm:
+        k = frozenset((h, a))
+        cnt[k] = cnt.get(k, 0) + 1
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for _, _, h, a, _ in allm:
+        find(h), find(a)
+    for k, n in cnt.items():
+        if n >= 2:
+            h, a = tuple(k)
+            parent[find(h)] = find(a)
+    order, comp = [], {}
+    for _, _, h, a, _ in allm:
+        for t in (h, a):
+            r = find(t)
+            if r not in comp:
+                comp[r] = []
+                order.append(r)
+            if t not in comp[r]:
+                comp[r].append(t)
+    G = {}
+    for i, r in enumerate(order):
+        G[chr(ord("A") + i)] = " ".join(comp[r])
+    M = "|".join(" ".join(x) for x in allm)
+    return {"G": G, "M": M}, len(allm), src
+
+
+def check_groups(cid, data):
+    """Αν οι όμιλοι δεν βγαίνουν λογικοί, δεν αλλάζουμε τίποτα."""
+    G = data["G"]
+    if not (2 <= len(G) <= 8):
+        return "%s: ύποπτος αριθμός ομίλων (%d)" % (cid, len(G))
+    for k, v in G.items():
+        n = len(v.split())
+        if not (3 <= n <= 9):
+            return "%s: ύποπτο μέγεθος ομίλου %s (%d ομάδες)" % (cid, k, n)
+    if not any("pan" in v.split() for v in G.values()):
+        return "%s: δεν βρέθηκε το Πάνθεον σε κανέναν όμιλο" % cid
+    return None
 
 
 def main():
@@ -200,6 +239,10 @@ def main():
         old_n = len([x for x in old["M"].replace("\n", "|").split("|") if x.strip()]) if old else 0
         log("%s: %d αγώνες (πριν: %d), όμιλοι: %s" % (cid, total, old_n, ",".join(data["G"])))
         open(os.path.join(ROOT, "debug", "%s.html" % cid), "w", encoding="utf8").write(src)
+        why = check_groups(cid, data)
+        if why:
+            bad.append(why)
+            continue
         if total == 0 or (old_n and total < old_n * 0.6):
             bad.append("%s: ύποπτα λίγοι αγώνες (%d αντί για %d)" % (cid, total, old_n))
             continue
